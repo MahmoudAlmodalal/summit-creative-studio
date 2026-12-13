@@ -1,6 +1,6 @@
 # Summit Creative Studio
 
-A polished, responsive one-page website for **Summit Creative Studio** — an independent creative studio focused on brand strategy, visual identity, and digital experiences.
+A responsive creative-studio concept with a landing page, project case studies, an editorial journal, and an enquiry form. Built in HTML, CSS, and JavaScript without a build step.
 
 The project began as a simple HTML/CSS landing page and has been rebuilt with a clearer visual system, semantic markup, responsive navigation, accessible interactions, and a stronger studio narrative.
 
@@ -69,7 +69,7 @@ From the project directory, run:
 python3 -m http.server 8000
 ```
 
-Then visit [http://localhost:8000](http://localhost:8000).
+Then visit [http://localhost:8000](http://localhost:8000). With Python Playwright and Chromium installed, `python tests/keyboard-comments.py` checks mobile navigation and local comment recovery using synthetic data.
 
 ## Design direction
 
@@ -80,6 +80,8 @@ The CSS includes a reduced-motion preference to keep non-essential transitions r
 ## Customization
 
 To adapt the site for a real studio or portfolio, update the content in `index.html`, replace the images inside `image/`, and adjust the design tokens at the top of `styles/style.css`. Each project card now links to a standalone case-study page inside `projects/`. Those pages share the global design system and include a challenge, approach, outcome, and next-project navigation pattern. Duplicate one of the existing case-study files when adding a new project, then update its metadata, copy, imagery, and links.
+
+Journal comments are saved only in the current browser. A failed write does not remove the last saved note.
 
 The Journal lives in `journal/`. Its archive page is `journal/index.html`, while each article uses the same reading-page structure, including metadata, a feature image, long-form content, and a next-article link. Duplicate an existing article page to publish a new note, then update its title, description, date, reading time, content, imagery, and archive link.
 

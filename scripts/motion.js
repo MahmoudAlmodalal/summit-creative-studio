@@ -19,6 +19,12 @@
     });
   });
 
+  header?.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !mobileToggle?.checked) return;
+    mobileToggle.checked = false;
+    mobileToggle.focus();
+  });
+
   if (prefersReducedMotion) return;
 
   root.classList.add("motion-enabled");

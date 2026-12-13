@@ -907,6 +907,19 @@ a {
     min-height: 68px;
   }
 
+  .nav-toggle {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .nav-toggle:focus-visible + .nav-toggle-label {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
   .nav-toggle-label {
     display: flex;
     width: 34px;
@@ -955,6 +968,7 @@ a {
     padding: 0.75rem 1rem 1.25rem;
     border-bottom: 1px solid var(--line-light);
     background: rgba(14, 26, 27, 0.97);
+    visibility: hidden;
     opacity: 0;
     pointer-events: none;
     transform: translateY(-10px);
@@ -962,6 +976,7 @@ a {
   }
 
   .nav-toggle:checked ~ .site-nav {
+    visibility: visible;
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);

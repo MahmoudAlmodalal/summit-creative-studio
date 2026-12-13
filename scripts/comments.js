@@ -31,8 +31,9 @@
     status.dataset.state = state;
   };
 
-  const persist = () => {
-    window.localStorage.setItem(storageKey, JSON.stringify(comments));
+  const persist = (nextComments) => {
+    window.localStorage.setItem(storageKey, JSON.stringify(nextComments));
+    comments = nextComments;
   };
 
   const render = () => {
@@ -62,7 +63,7 @@
     comments = Array.isArray(saved) ? saved : [];
   } catch {
     comments = [];
-    setStatus("Comments are available for this session only.", "info");
+    setStatus("This browser could not read saved comments.", "info");
   }
 
   render();
@@ -88,15 +89,12 @@
       createdAt: new Date().toISOString(),
     };
 
-    comments = [comment, ...comments];
-
     try {
-      persist();
+      persist([comment, ...comments]);
       render();
       form.reset();
       setStatus("Your comment is now visible on this device.", "success");
     } catch {
-      comments = comments.filter((item) => item.id !== comment.id);
       setStatus("This browser could not save the comment. Please try again.", "error");
     }
   });
@@ -105,10 +103,8 @@
     const button = event.target.closest("[data-remove-comment]");
     if (!button) return;
 
-    comments = comments.filter((comment) => comment.id !== button.dataset.removeComment);
-
     try {
-      persist();
+      persist(comments.filter((comment) => comment.id !== button.dataset.removeComment));
       render();
       setStatus("Comment removed from this device.", "success");
     } catch {
